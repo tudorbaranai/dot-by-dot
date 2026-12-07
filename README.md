@@ -6,7 +6,7 @@
   <sub>Test drive, 7 Dec 2026, 15:28. Click for the MP4.</sub>
 </p>
 
-A robot car that draws Bukovina folk motifs, such as the tree of life, on paper with a marker.
+A robot car that draws Bucovina folk motifs, such as the tree of life, on paper with a marker.
 
 Our team's entry for 25H@USV 2026 at USV Suceava, where this year's theme is interactive,
 accessible AI applied to Romania's cultural heritage.

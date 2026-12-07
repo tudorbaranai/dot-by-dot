@@ -44,10 +44,13 @@ Also required: a Git repository for the project (this one).
 
 | Item | Details | Status |
 |---|---|---|
-| Robot car kit | V2 metal 4WD mecanum chassis, 4 encoder motors, 3× 18650 battery | manual read, not assembled |
-| Motor shield | QGPMaker MotorShield V5.3 (PCA9685 over I2C `0x60`, 4× TB67H450) | manual read |
+| Robot car kit | V2 metal 4WD mecanum: 3 aluminium chassis plates, 4 mecanum wheels, 4× GM37-520 encoder motors (12 V, 1:30) | unpacked, not assembled |
+| Motor shield | QGPMaker ".pi" V5.5a (PCA9685 over I2C `0x60`, 4× TB67H450) | photographed |
 | Arduino Uno | Uno R3 clone (CH340), programmed from Arduino IDE | no code on it yet |
-| Camera | TBD: model, interface. Must be a separate device: the Uno has only A2/A3 free | not inspected |
+| Battery | LiPo 3S 11.1 V 4000 mAh, XT60 | photographed; charger to check |
+| Remote | PS2 wireless gamepad + receiver + PS2x connector board | photographed |
+| Camera | In a metal case, model unknown. Must be a separate device: the Uno has only A2/A3 free | needs a photo |
+| Not in the kit | Ultrasonic sensor, WiFi/BT module, servos | — |
 
 Full pin map, motor table and vendor notes: [hardware.md](hardware.md).
-Confirm the rest against the component list when it arrives (photos go in `docs/img/`).
+Photos go in `docs/img/`.

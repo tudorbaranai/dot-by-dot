@@ -14,3 +14,4 @@ Format: `HH:MM` what happened. Day 1 is Mon 7 Dec 2026, day 2 is Tue 8 Dec 2026.
 - 11:28 Installed the pre-push hook: repo-safe blocks secrets, repo-quality warns.
 - 11:50 Installed arduino-cli 1.6.0 and the arduino:avr 1.8.8 core; a test sketch compiles for the Uno.
 - 12:05 Read the car manual: 4WD mecanum chassis, QGPMaker MotorShield V5.3 (I2C 0x60), 4 encoder motors, 12 V battery. Pin map in docs/hardware.md. Only A2/A3 free, so the camera goes on a separate device.
+- 12:26 Checked the unpacked kit from 11 photos: shield is V5.5a, motors GM37-520 1:30 (1440 encoder counts per wheel turn, not the library's 4320), LiPo 3S 4000 mAh. No ultrasonic, BT or servos in the kit. Wheels, camera and charger still need photos.

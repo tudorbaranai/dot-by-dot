@@ -1,0 +1,31 @@
+# macOS
+.DS_Store
+
+# Secrets
+.env
+.env.*
+*.key
+secrets.*
+
+# Arduino / PlatformIO build output
+build/
+.pio/
+*.hex
+*.elf
+*.bin
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# Editors
+.vscode/
+.idea/
+
+# Claude Code local settings
+.claude/settings.local.json

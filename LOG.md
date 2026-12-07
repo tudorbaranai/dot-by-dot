@@ -13,3 +13,4 @@ Format: `HH:MM` what happened. Day 1 is Mon 7 Dec 2026, day 2 is Tue 8 Dec 2026.
 - 11:28 Added local skills finish-feature and pr-evidence (adapted from our Godot workflow, Arduino-specific checks).
 - 11:28 Installed the pre-push hook: repo-safe blocks secrets, repo-quality warns.
 - 11:50 Installed arduino-cli 1.6.0 and the arduino:avr 1.8.8 core; a test sketch compiles for the Uno.
+- 12:05 Read the car manual: 4WD mecanum chassis, QGPMaker MotorShield V5.3 (I2C 0x60), 4 encoder motors, 12 V battery. Pin map in docs/hardware.md. Only A2/A3 free, so the camera goes on a separate device.

@@ -10,6 +10,7 @@ The idea is still being decided. This README gets rewritten once it is.
 | Path | What |
 |---|---|
 | `docs/brief.md` | Competition brief: theme, judging, stages, hardware received |
+| `docs/hardware.md` | The car: parts, Uno pin map, motor table, vendor notes |
 | `LOG.md` | Timestamped build log for the whole 25 hours |
 | `firmware/` | Arduino Uno sketches (one folder per sketch, opened in Arduino IDE) |
 | `software/` | Laptop / phone side: AI, camera processing, UI |

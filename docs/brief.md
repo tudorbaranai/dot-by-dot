@@ -44,8 +44,10 @@ Also required: a Git repository for the project (this one).
 
 | Item | Details | Status |
 |---|---|---|
-| Robot car kit | TBD: chassis, motors, motor driver, power | not inspected |
-| Arduino Uno | Programmed from Arduino IDE | — |
-| Camera | TBD: model, interface | not inspected |
+| Robot car kit | V2 metal 4WD mecanum chassis, 4 encoder motors, 3× 18650 battery | manual read, not assembled |
+| Motor shield | QGPMaker MotorShield V5.3 (PCA9685 over I2C `0x60`, 4× TB67H450) | manual read |
+| Arduino Uno | Uno R3 clone (CH340), programmed from Arduino IDE | no code on it yet |
+| Camera | TBD: model, interface. Must be a separate device: the Uno has only A2/A3 free | not inspected |
 
-Fill this table in as soon as the kit is unpacked (photos go in `docs/img/`).
+Full pin map, motor table and vendor notes: [hardware.md](hardware.md).
+Confirm the rest against the component list when it arrives (photos go in `docs/img/`).

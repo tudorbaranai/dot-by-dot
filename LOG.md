@@ -12,3 +12,4 @@ Format: `HH:MM` what happened. Day 1 is Mon 7 Dec 2026, day 2 is Tue 8 Dec 2026.
 - 11:28 Rule: one branch per feature; push/PR/merge only through the finish-feature skill.
 - 11:28 Added local skills finish-feature and pr-evidence (adapted from our Godot workflow, Arduino-specific checks).
 - 11:28 Installed the pre-push hook: repo-safe blocks secrets, repo-quality warns.
+- 11:50 Installed arduino-cli 1.6.0 and the arduino:avr 1.8.8 core; a test sketch compiles for the Uno.

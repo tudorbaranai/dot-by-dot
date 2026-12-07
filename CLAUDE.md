@@ -17,7 +17,7 @@
 
 ## Firmware
 
-- Target: **Arduino Uno (ATmega328P, 5 V logic, 2 KB RAM)**, edited in Arduino IDE; compile-check with `arduino-cli compile -b arduino:avr:uno firmware/<name>`.
+- Target: **Arduino Uno (ATmega328P, 5 V logic, 2 KB RAM)**, edited in Arduino IDE; compile-check with `arduino-cli compile -b arduino:avr:uno firmware/<name>` (installed at `~/.local/bin/arduino-cli`, core `arduino:avr` 1.8.8; not on PATH, so call it by full path).
 - Each sketch lives in `firmware/<name>/<name>.ino`. Avoid `String` and big buffers; use `F()` for literals; no blocking `delay()` in control loops.
 - Motors never run from the Uno's 5 V pin; battery and Uno share ground.
 

@@ -24,3 +24,13 @@ The idea is still being decided. This README gets rewritten once it is.
 
 Firmware: open the sketch folder under `firmware/` in Arduino IDE, select
 **Arduino Uno** and the right port, then upload.
+
+Contributing: one branch per feature, then a pull request into `main`.
+After cloning, turn on the shared pre-push hook once:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+The hook scans pushed commits for secrets with repo-safe and checks repo
+hygiene with repo-quality. It skips itself when those skills aren't installed.

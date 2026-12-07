@@ -6,6 +6,8 @@
 .env.*
 *.key
 secrets.*
+secrets.h
+arduino_secrets.h
 
 # Arduino / PlatformIO build output
 build/

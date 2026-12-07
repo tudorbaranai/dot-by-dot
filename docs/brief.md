@@ -44,7 +44,7 @@ Also required: a Git repository for the project (this one).
 
 | Item | Details | Status |
 |---|---|---|
-| Robot car kit | V2 metal 4WD mecanum: 3 aluminium chassis plates, 4 mecanum wheels, 4× GM37-520 encoder motors (12 V, 1:30) | unpacked, not assembled |
+| Robot car kit | V2 metal 4WD mecanum: 3 aluminium chassis plates, 4 mecanum wheels, 4× GM37-520 encoder motors (12 V, 1:30) | assembled, drives from the PS2 gamepad (7 Dec, 15:28) |
 | Motor shield | QGPMaker ".pi" V5.5a (PCA9685 over I2C `0x60`, 4× TB67H450) | photographed |
 | Arduino Uno | Uno R3 clone (CH340), programmed from Arduino IDE | no code on it yet |
 | Battery | LiPo 3S 11.1 V 4000 mAh, XT60 | photographed; charger to check |

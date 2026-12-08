@@ -419,3 +419,4 @@ body.revealing.has-pad .rv-cap { bottom: calc(7vh + 190px); }
 body.blind canvas#scene { opacity: 1; filter: contrast(1.15); }
 /* hints: bigger and easier to read from a distance */
 .hint { font-size: 1em; padding: 9px 18px; color: var(--ink); background: rgba(252, 250, 246, .92); box-shadow: var(--shadow); }
+.stitch-place { margin: 8px 0 4px; padding: 8px 10px; border-left: 3px solid var(--accent); font-size: .86em; font-weight: 560; color: var(--ink); background: rgba(168, 35, 28, .06); border-radius: 6px; }

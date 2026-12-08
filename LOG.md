@@ -34,3 +34,4 @@ Format: `HH:MM` what happened. Day 1 is Mon 7 Dec 2026, day 2 is Tue 8 Dec 2026.
 - 03:05 Branch board-layout: dots start at the top-middle of the motif and go down row by row, 15 mm apart, for the 45×60 cm board (pen area ~20×33 cm). All 10 motifs fit within ±9 cm and 18 cm down.
 - 04:10 ESP32 reflashed over USB with our hotspot; game reachable by IP. UI pass: woven-label status tags, visible scene in blind mode, bigger hints, no continuous-line drawing. docs/demo-setup.md written for the presentation.
 - 04:46 Narration switched to Ioana (Enhanced). Story button now toggles Pauză / Continuă; Închide stops the story.
+- 05:02 Photos of the pen mount (SG90 + whiteboard marker) and the first marks on the board: dot, plus, X.

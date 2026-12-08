@@ -1,23 +1,45 @@
-# 25H
+# 25H: Ia Digitală
 
-<p align="center">
-  <a href="docs/media/car-demo.mp4"><img src="docs/media/car-demo.gif" width="300" alt="The mecanum car driving on a wooden floor, steered with the PS2 gamepad"></a>
-  <br>
-  <sub>Test drive, 7 Dec 2026, 15:28. Click for the MP4.</sub>
-</p>
+A mecanum robot car that draws Bucovina folk motifs as dots on a whiteboard, driven from a 3D village in the browser.
 
-A robot car that draws Bucovina folk motifs, such as the tree of life, on paper with a marker.
+**3rd place at 25H@USV 2026**, USV Suceava, 7–8 December 2026. This year's theme was interactive, accessible AI applied to Romania's cultural heritage.
 
-Our team's entry for 25H@USV 2026 at USV Suceava, where this year's theme is interactive,
-accessible AI applied to Romania's cultural heritage.
+https://github.com/user-attachments/assets/d4caede5-f86b-4a57-8a0b-76c52afd7f1d
 
-## Where we are
+<sub>The car drawing a motif dot by dot on the whiteboard.</sub>
+
+| | |
+|---|---|
+| ![The 3D village with the car](docs/img/game-village.jpg) | ![A place card: the sun motif and its meaning](docs/img/game-place-card.jpg) |
+| ![Choosing how to draw a motif](docs/img/game-stitch-menu.jpg) | ![The village car close up](docs/img/game-car-closeup.jpg) |
+
+## The game
+
+You drive the real car through a Bucovina village with a PS2 gamepad. Each place, from Voroneț to the shepherds' fold,
+unlocks a motif and what it means, read aloud in Romanian. Then the car draws that motif on the board.
+A blind mode (audio only, bigger hints) and a grandparents mode (slower narration, larger text) make it usable for more people.
+
+https://github.com/user-attachments/assets/67e630a0-2dac-4739-9f0c-14deba38773d
+
+<sub>Test drive and drift on day one, steered with the PS2 gamepad.</sub>
+
+## Build progress
+
+| | | |
+|---|---|---|
+| ![Car from the front, Uno and shield on top](docs/img/car-front.jpg) | ![Car from the front left, battery on top](docs/img/car-front-angle.jpg) | ![Car from above the front](docs/img/car-front-top.jpg) |
+| ![Car from the right side, mecanum wheels](docs/img/car-right-side.jpg) | ![Car from the back, 3S LiPo strapped on top](docs/img/car-back.jpg) | ![SG90 servo and whiteboard marker taped across the front](docs/img/pen-mount-front.jpg) |
+| ![The pen mount from the side](docs/img/pen-mount-side.jpg) | ![First marks on the board: a dot, a plus and an X](docs/img/board-first-marks.jpg) | ![The finished car drawing a motif as dots](docs/img/board-dots-drawn.jpg) |
+
+## Where we ended up
 
 | Stage | Status |
 |---|---|
 | 1. The organizers' car runs | **Done.** Assembled and driving from the PS2 gamepad |
-| 2. Car draws a motif | **Working.** SG90 lifts the marker; motifs drawn as dots (cleanest), dashes or X on a 45 × 60 cm whiteboard |
-| 3. Extras | **Working.** 3D Bucovina village in the browser mirrors the real car; places to discover, narration, accessibility modes |
+| 2. Car draws a motif | **Done.** SG90 lifts the marker; motifs drawn as dots (cleanest), dashes or X on a 45 × 60 cm whiteboard |
+| 3. Extras | **Done.** 3D Bucovina village in the browser mirrors the real car; places to discover, narration, accessibility modes |
+
+This is the code that ran on the car at the final.
 
 How the pieces fit:
 
@@ -44,16 +66,6 @@ and let it draw the motif line by line.
 
 Cold start to demo, step by step: [docs/demo-setup.md](docs/demo-setup.md).
 
-## The game
-
-You drive the real car through a Bucovina village. Each place, from Voroneț to the shepherds' fold,
-unlocks a motif and what it means; then the car draws it on the board.
-
-| | |
-|---|---|
-| ![The 3D village with the car](docs/img/game-village.jpg) | ![A place card: the sun motif and its meaning](docs/img/game-place-card.jpg) |
-| ![Choosing how to draw a motif](docs/img/game-stitch-menu.jpg) | ![The village car close up](docs/img/game-car-closeup.jpg) |
-
 ## Getting started
 
 Firmware: open a sketch folder under `firmware/` in Arduino IDE, choose **Arduino Uno**
@@ -72,14 +84,6 @@ The organizers' kit: a 4WD mecanum chassis with four GM37-520 encoder motors (12
 an Arduino Uno clone, a QGPMaker V5.5a motor shield (PCA9685 over I2C), a 3S 4000 mAh LiPo
 and a PS2 wireless gamepad. Full inventory and notes in [docs/hardware.md](docs/hardware.md).
 
-## Build progress
-
-| | | |
-|---|---|---|
-| ![Car from the front, Uno and shield on top](docs/img/car-front.jpg) | ![Car from the front left, battery on top](docs/img/car-front-angle.jpg) | ![Car from above the front](docs/img/car-front-top.jpg) |
-| ![Car from the right side, mecanum wheels](docs/img/car-right-side.jpg) | ![Car from the back, 3S LiPo strapped on top](docs/img/car-back.jpg) | |
-| ![SG90 servo and whiteboard marker taped across the front](docs/img/pen-mount-front.jpg) | ![The pen mount from the side](docs/img/pen-mount-side.jpg) | ![First marks on the board: a dot, a plus and an X](docs/img/board-first-marks.jpg) |
-
 ## What's in here
 
 | Path | What |
@@ -96,13 +100,26 @@ and a PS2 wireless gamepad. Full inventory and notes in [docs/hardware.md](docs/
 
 ## Known limitations
 
-- Mecanum wheels slip on a whiteboard, so short sideways moves cover ~60 % of the distance; the planner multiplies them by 1.7. Forward/back is precise, so drawings are planned in columns.
+- Mecanum wheels slip on a whiteboard, so the planner scales every move (`XG`, `YG`, `DRIFT` in `software/world/stitch.js`), measured on our board. Another surface needs a new calibration.
 - The marker sits off-centre and slightly slanted; pen-down is calibrated to 3° on our mount (Settings → Pix to recalibrate).
 - The ESP32-C6 only does 2.4 GHz: an iPhone hotspot needs "Maximize Compatibility", and the hotspot screen open while the ESP joins.
 - Uploading to the Uno fails while the ESP32's TX wire is on the Uno's RX pin; unplug it for uploads.
-- The pen servo sometimes buzzes and stays down instead of lifting. Not solved yet.
-- Narration uses the browser's Romanian voice, which sounds robotic in Chrome.
+- Calibration depends on the battery: with a low LiPo the car drifts to the right halfway through a drawing.
+- Narration uses the system's Romanian voice; install "Ioana (Enhanced)" on macOS or it sounds robotic ([docs/demo-setup.md](docs/demo-setup.md)).
 - Voice commands need https, or the Chrome flag in the demo setup.
+
+## Credits
+
+- **Robu Gabriel** ([@RobuGabrie](https://github.com/RobuGabrie)) wrote V1 of the code: the Uno firmware `ia_robot`,
+  the ESP32-C6 bridge `esp_bridge`, the 3D village app, the probes and the tools (commit `03b82f8`).
+  He also built the car together with Tudor.
+- **Tudor Baranai** built the car with Gabriel, then took V1 to the final version: updated the Uno firmware (pen lift,
+  servo release), calibrated the movement and fitted every motif to the board, rebuilt the ESP32 bridge, polished the
+  3D village, and added the Romanian text-to-speech narration for blind players. He also wrote the docs and the repo workflow.
+
+## License
+
+[MIT](LICENSE). The vendored three.js keeps its own MIT license.
 
 ## Contributing
 

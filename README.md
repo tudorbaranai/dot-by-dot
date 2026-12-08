@@ -16,7 +16,7 @@ accessible AI applied to Romania's cultural heritage.
 | Stage | Status |
 |---|---|
 | 1. The organizers' car runs | **Done.** Assembled and driving from the PS2 gamepad |
-| 2. Car draws a motif | **Working.** SG90 lifts the marker; motifs drawn as dots, dashes, X or continuous lines |
+| 2. Car draws a motif | **Working.** SG90 lifts the marker; motifs drawn as dots (cleanest), dashes or X on a 45 × 60 cm whiteboard |
 | 3. Extras | **Working.** 3D Bucovina village in the browser mirrors the real car; places to discover, narration, accessibility modes |
 
 How the pieces fit:
@@ -28,8 +28,8 @@ PS2 pad -> Uno (car physics, drift, pen, encoder odometry) -> UART -> ESP32-C6 -
 
 - **Drive**: START or SELECT switches between driving and menu. R2 gas, L2 brake/reverse, left stick steers,
   right stick strafes, square drifts, X held lowers the pen. In menu mode the pad navigates the web app.
-- **Draw ("Coase")**: every discovered place gives a motif. Put the car with the pen in the bottom-left corner of
-  the page, pick a style (dots are the fastest and most precise) and a size; the car draws it, the village car draws it too.
+- **Draw ("Coase")**: every discovered place gives a motif. Put the car centred on the board with the pen 9 cm below
+  the top edge; it draws the top row first and backs down row by row, 15 mm apart, so the wheels never cross fresh ink.
 - **Web only**: Settings → „Mașina fizică” off keeps the motors still and drives only the car in the village.
 - Contract between Uno, ESP32 and browser: [docs/plan.md](docs/plan.md). Pins, calibration, flashing: [docs/mapping.md](docs/mapping.md).
 
@@ -41,6 +41,18 @@ A mecanum car can drive those lines directly: forward, sideways and diagonally, 
 
 We attach a pencil or marker to the car, put it on a large sheet of paper,
 and let it draw the motif line by line.
+
+Cold start to demo, step by step: [docs/demo-setup.md](docs/demo-setup.md).
+
+## The game
+
+You drive the real car through a Bucovina village. Each place, from Voroneț to the shepherds' fold,
+unlocks a motif and what it means; then the car draws it on the board.
+
+| | |
+|---|---|
+| ![The 3D village with the car](docs/img/game-village.jpg) | ![A place card: the sun motif and its meaning](docs/img/game-place-card.jpg) |
+| ![Choosing how to draw a motif](docs/img/game-stitch-menu.jpg) | ![The village car close up](docs/img/game-car-closeup.jpg) |
 
 ## Getting started
 
@@ -73,6 +85,7 @@ and a PS2 wireless gamepad. Full inventory and notes in [docs/hardware.md](docs/
 |---|---|
 | [docs/brief.md](docs/brief.md) | Competition brief: theme, judging, stages, hardware received |
 | [docs/hardware.md](docs/hardware.md) | The car: parts, Uno pin map, motor table, vendor notes |
+| [docs/demo-setup.md](docs/demo-setup.md) | Cold start to demo: hotspot, ESP32 address, uploads, browser fixes |
 | [docs/research/](docs/research/heritage-car-ideas.md) | Day-1 research: ten other heritage car ideas, with sources |
 | [LOG.md](LOG.md) | Timestamped build log for the whole 25 hours |
 | `firmware/` | Arduino Uno sketches, one folder per sketch; `ia_robot` is the car, `ps2_probe` finds the pad pins, `esp_bridge` is the ESP32-C6 Wi-Fi bridge |
@@ -86,6 +99,9 @@ and a PS2 wireless gamepad. Full inventory and notes in [docs/hardware.md](docs/
 - The marker sits off-centre and slightly slanted; pen-down is calibrated to 3° on our mount (Settings → Pix to recalibrate).
 - The ESP32-C6 only does 2.4 GHz: an iPhone hotspot needs "Maximize Compatibility", and the hotspot screen open while the ESP joins.
 - Uploading to the Uno fails while the ESP32's TX wire is on the Uno's RX pin; unplug it for uploads.
+- The pen servo sometimes buzzes and stays down instead of lifting. Not solved yet.
+- Narration uses the browser's Romanian voice, which sounds robotic in Chrome.
+- Voice commands need https, or the Chrome flag in the demo setup.
 
 ## Contributing
 

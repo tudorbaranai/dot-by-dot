@@ -149,6 +149,7 @@ $('btnClear').addEventListener('click', () => { trails.clear(); toast('Urmele au
 $('btnReset').addEventListener('click', () => { found.clear(); store.set('found', []); completed = false; nearWarned.clear(); refreshProgress(); hideCard(); toast('Joc nou — satul te așteaptă'); });
 const voice = makeVoice(onVoice, (v) => { S.voice = v; $('optVoice').checked = v; });
 if (!voice) { $('optVoice').disabled = true; $('voiceHint').textContent = 'Indisponibil în acest browser'; }
+else if (!window.isSecureContext) { $('voiceHint').textContent = 'Microfonul merge doar pe https: pornește flag-ul din docs/demo-setup.md'; }
 $('optVoice').addEventListener('change', (e) => { S.voice = e.target.checked; voice?.set(S.voice); if (S.voice) speaker.say('Te ascult. Spune: unde sunt, ce e aici, sau repetă.', { force: true }); });
 
 const openSheet = (id) => { for (const s of ['settings', 'iaPanel']) $(s).hidden = s !== id ? true : !$(s).hidden; if (!$(id).hidden) $(id).querySelector('button')?.focus(); };

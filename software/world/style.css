@@ -406,3 +406,17 @@ body.revealing .hud.top-right .minimap { opacity: 0; transition: opacity .4s; }
 body.revealing .vpad { opacity: .35; transition: opacity .4s; }
 body.revealing.has-pad .rv-cap { bottom: calc(7vh + 190px); }
 /* ===================== /REVEAL ===================== */
+
+/* ---- 8 Dec: status tags look like woven labels, not glass pills with green dots ---- */
+.pill { border-radius: 7px; height: 32px; padding: 0 12px; font-weight: 600; border-bottom: 2px dashed rgba(168, 35, 28, .5); }
+.pill .dot, .mode-pill .mdot { width: 8px; height: 8px; border-radius: 1px; transform: rotate(45deg); box-shadow: none; background: transparent; border: 1.5px solid var(--warn); }
+.status.ok .dot, .mode-pill .mdot { background: #1f2a44; border-color: #1f2a44; }
+.status.busy .dot { background: transparent; border-color: #8e8e93; }
+.mode-pill[data-mode=menu] .mdot { background: #fff; border-color: #fff; box-shadow: none; }
+.mode-pill[data-mode=off] .mdot { background: transparent; border-color: #8e8e93; box-shadow: none; }
+.mode-pill[data-mode=sew] .mdot { background: var(--accent); border-color: var(--accent); box-shadow: none; }
+/* blind mode: everything is spoken, but helpers and the jury still need to see the village */
+body.blind canvas#scene { opacity: 1; filter: contrast(1.15); }
+/* hints: bigger and easier to read from a distance */
+.hint { font-size: 1em; padding: 9px 18px; color: var(--ink); background: rgba(252, 250, 246, .92); box-shadow: var(--shadow); }
+.stitch-place { margin: 8px 0 4px; padding: 8px 10px; border-left: 3px solid var(--accent); font-size: .86em; font-weight: 560; color: var(--ink); background: rgba(168, 35, 28, .06); border-radius: 6px; }

@@ -17,7 +17,7 @@ export function penDownSetting() {
 }
 export const DRIFT = 0.1;     // la fiecare mm lateral, mașina alunecă 0.1 mm înainte -> compensăm
 export const X_FRAC = 0.85;   // X-ul puțin mai mic decât celula
-export const CELL_SIZES = [5, 8, 10, 12];
+export const CELL_SIZES = [5, 8, 10, 12, 15];
 export const QUICK_N = 7;     // „Rapid: doar centrul 7×7”
 
 // estimare timp — din firmware ia_robot (cfgDefaults: vel 60 mm/s, acc 200 mm/s², profil trapez în moveRel)
@@ -124,12 +124,15 @@ function moveTime(L) {
  * opts.cell mm; opts.quick = doar centrul 7×7; opts.origin 'center' (pixul în centrul motivului) | 'corner' (= stitch.py)
  * → { lines: job pentru ESP, core: comenzile ca stitch.py, steps, cells, ... }
  */
-export function planStitch(grid, { cell = 8, quick = false, origin = 'page', style = 'dot', markers = true, penDown = penDownSetting() } = {}) {
+export function planStitch(grid, { cell = 15, quick = false, origin = 'top', style = 'dot', markers = true, penDown = penDownSetting() } = {}) {
   const C0 = Math.max(...grid.map(l => l.length));
   const { rows, r0, c0 } = cropGrid(grid, quick ? QUICK_N : 0);
   const nR = rows.length, nC = Math.max(...rows.map(l => l.length));
   const cells = gridCells(rows, cell).map(k => ({ ...k, idx: (k.r + r0) * C0 + (k.c + c0) }));
-  const ox = origin === 'center' ? (nC - 1) / 2 * cell : origin === 'page' ? -MARGIN : 0, oy = origin === 'center' ? (nR - 1) / 2 * cell : origin === 'page' ? -MARGIN : 0;
+  // 'top' (tabla 45×60 cm): pixul pornește pe punctul din mijlocul rândului de sus; mașina coboară rând cu rând,
+  // așa că roțile (în spatele pixului) calcă doar unde nu s-a desenat încă.
+  const ox = origin === 'center' || origin === 'top' ? (nC - 1) / 2 * cell : origin === 'page' ? -MARGIN : 0;
+  const oy = origin === 'center' ? (nR - 1) / 2 * cell : origin === 'top' ? (nR - 1) * cell : origin === 'page' ? -MARGIN : 0;
   const p = new Plan(ox, oy, penDown);
   if (style === 'x') {
     for (const k of cells) { p.stitch(k.x, k.y, cell); if (markers) p.mark(k.idx); }
@@ -156,7 +159,7 @@ export function planStitch(grid, { cell = 8, quick = false, origin = 'page', sty
     }
   }
   p.pen_set(false);
-  if (origin !== 'page') p.go(ox, oy);   // „page”: rămâne pe foaie unde a terminat (întoarcerea în colț ieșea de pe foaie)
+  if (origin !== 'page' && origin !== 'top') p.go(ox, oy);   // 'top': nu urcă înapoi peste desen   // „page”: rămâne pe foaie unde a terminat (întoarcerea în colț ieșea de pe foaie)
   p.cmds.push('P 0'); p.steps.push({ t: 'P', cmd: 'P 0' });   // la final pixul sus de tot
   const core = p.cmds.slice();
   const lines = ['Q 0', ...core];     // ieșim din drive mode, altfel UNO răspunde err la M
@@ -227,7 +230,7 @@ export function drawProgress(canvas, plan, motif, done = new Set()) {
  */
 export class Stitcher {
   constructor(deps) {
-    this.d = deps; this.state = 'idle'; this.plan = null; this.motif = null; this.opts = { cell: 8, quick: false, style: 'dot' };
+    this.d = deps; this.state = 'idle'; this.plan = null; this.motif = null; this.opts = { cell: 15, quick: false, style: 'dot', origin: 'top' };
     this.run = null; this.cam = null; this.camUntil = 0; this.penIsDown = false; this.lastAnn = -1;
     // cerneală fină, separată de urma groasă a pixului de condus (X-urile au doar câțiva cm)
     this.ink = new deps.trails.ink.constructor(deps.scene, 30000, 0.055, '#a51f18', 1, 0.012);

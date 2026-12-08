@@ -160,8 +160,21 @@ $('btnIa').addEventListener('click', () => { renderIa(); openSheet('iaPanel'); i
 $('iaClose').addEventListener('click', () => { $('iaPanel').hidden = true; $('btnIa').focus(); });
 $('btnCam').addEventListener('click', cycleCam);
 $('btnCenter').addEventListener('click', recenter);
-$('cardClose').addEventListener('click', () => { hideCard(); canvas.focus(); });
-$('cardListen').addEventListener('click', () => cardPoi && narrate(cardPoi, true));
+// Povestea din card: Ascultă -> Pauză -> Continuă; Închide oprește povestea.
+let story = null;   // utterance-ul poveștii care se aude sau e pe pauză
+function listenLabel(t) { $('cardListen').textContent = t; }
+function stopStory() { if (story) { story = null; speaker.stop(); } listenLabel('Ascultă povestea'); }
+$('cardClose').addEventListener('click', () => { stopStory(); hideCard(); canvas.focus(); });
+$('cardListen').addEventListener('click', () => {
+  if (story && speechSynthesis.paused) { speechSynthesis.resume(); listenLabel('Pauză'); return; }
+  if (story && speechSynthesis.speaking) { speechSynthesis.pause(); listenLabel('Continuă'); return; }
+  if (!cardPoi) return;
+  const u = narrate(cardPoi, true);
+  if (!u) return;
+  story = u; listenLabel('Pauză');
+  u.addEventListener('end', () => { if (story === u) { story = null; listenLabel('Ascultă povestea'); } });
+  u.addEventListener('error', () => { if (story === u) { story = null; listenLabel('Ascultă povestea'); } });
+});
 $('cardSew').addEventListener('click', () => cardPoi?.motif && found.has(cardPoi.id) && stitch.open(cardPoi.motif));
 $('startBlind').addEventListener('click', () => { S.blind = !S.blind; store.set('blind', S.blind); applyModes(); });
 $('startBunici').addEventListener('click', () => { S.bunici = !S.bunici; store.set('bunici', S.bunici); applyModes(); });
@@ -224,6 +237,7 @@ function speakIa() {
   speaker.say(got.length ? `Ia ta are ${got.length} motive din ${MOTIFS.length}: ${got.map(m => m.name).join(', ')}.` : 'Ia ta este încă albă. Descoperă locurile satului ca să aduni motive.', { force: true });
 }
 function showCard(p) {
+  if (cardPoi !== p) stopStory();
   cardPoi = p;
   $('cardKind').textContent = KIND_LABEL[p.kind] || 'Loc';
   $('cardName').textContent = p.name;
@@ -240,7 +254,7 @@ function narrate(p, force = false) {
   const body = p.narration || p.short || '';
   const lead = body.toLowerCase().includes(p.name.toLowerCase()) ? '' : `${p.name}. `;
   const txt = `${lead}${body}${m ? ` Ai primit motivul ${m.name}: ${m.meaning}` : ''}`;
-  speaker.say(txt, { force });
+  return speaker.say(txt, { force });
 }
 function discover(p) {
   found.add(p.id); store.set('found', [...found]);

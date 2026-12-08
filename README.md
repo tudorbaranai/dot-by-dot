@@ -78,6 +78,7 @@ and a PS2 wireless gamepad. Full inventory and notes in [docs/hardware.md](docs/
 |---|---|---|
 | ![Car from the front, Uno and shield on top](docs/img/car-front.jpg) | ![Car from the front left, battery on top](docs/img/car-front-angle.jpg) | ![Car from above the front](docs/img/car-front-top.jpg) |
 | ![Car from the right side, mecanum wheels](docs/img/car-right-side.jpg) | ![Car from the back, 3S LiPo strapped on top](docs/img/car-back.jpg) | |
+| ![SG90 servo and whiteboard marker taped across the front](docs/img/pen-mount-front.jpg) | ![The pen mount from the side](docs/img/pen-mount-side.jpg) | ![First marks on the board: a dot, a plus and an X](docs/img/board-first-marks.jpg) |
 
 ## What's in here
 

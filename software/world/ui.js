@@ -18,7 +18,8 @@ export class Speaker {
       const ro = vs.filter(v => /^ro/i.test(v.lang));
       this.voice = ro.find(v => /premium|enhanced|natural|neural|google/i.test(v.name)) || ro[0] || null;
     };
-    if ('speechSynthesis' in window) { pick(); speechSynthesis.onvoiceschanged = pick; }
+    // pauza rămasă de la o pagină anterioară (Chrome o păstrează și după reload) ar face totul mut
+    if ('speechSynthesis' in window) { speechSynthesis.cancel(); speechSynthesis.resume(); pick(); speechSynthesis.onvoiceschanged = pick; }
   }
   get speaking() { return 'speechSynthesis' in window && speechSynthesis.speaking; }
   say(text, { interrupt = true, force = false, remember = true } = {}) {
@@ -26,13 +27,17 @@ export class Speaker {
     if (remember) this.last = text;
     this.live.textContent = ''; setTimeout(() => { this.live.textContent = text; }, 30);
     if (MUTED || !('speechSynthesis' in window) || (!this.enabled && !force)) return;
-    if (interrupt) speechSynthesis.cancel();
+    // Chrome: după pause() motorul rămâne pe pauză chiar și după cancel(), iar tot ce urmează tace.
+    // Altă replică oprește povestea pusă pe pauză și repornește motorul.
+    if (interrupt || speechSynthesis.paused) speechSynthesis.cancel();
+    if (speechSynthesis.paused) speechSynthesis.resume();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'ro-RO'; if (this.voice) u.voice = this.voice; u.rate = this.rate; u.pitch = 1;
     u.onstart = () => this.onstart?.(); u.onend = u.onerror = () => this.onend?.();
     speechSynthesis.speak(u);
+    return u;
   }
-  stop() { if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+  stop() { if ('speechSynthesis' in window) { speechSynthesis.cancel(); if (speechSynthesis.paused) speechSynthesis.resume(); } }
   repeat() { this.say(this.last, { force: true }); }
 }
 

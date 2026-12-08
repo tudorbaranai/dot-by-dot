@@ -31,6 +31,7 @@ export class Speaker {
     u.lang = 'ro-RO'; if (this.voice) u.voice = this.voice; u.rate = this.rate; u.pitch = 1;
     u.onstart = () => this.onstart?.(); u.onend = u.onerror = () => this.onend?.();
     speechSynthesis.speak(u);
+    return u;
   }
   stop() { if ('speechSynthesis' in window) speechSynthesis.cancel(); }
   repeat() { this.say(this.last, { force: true }); }

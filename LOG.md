@@ -37,3 +37,4 @@ Format: `HH:MM` what happened. Day 1 is Mon 7 Dec 2026, day 2 is Tue 8 Dec 2026.
 - 05:02 Photos of the pen mount (SG90 + whiteboard marker) and the first marks on the board: dot, plus, X.
 - 05:25 First board test (cross, 7×7 dots): 160 mm wide and 110 mm tall instead of 90×90; pen dragged lines between dots. Set XG 1.7→0.95, new YG 0.82, pen lift 30°→45° with 450 ms wait.
 - 05:51 Test 2 with the new factors and the pen just touching: the cross came out well, 2 dragged lines in the whole motif. Cause: the servo presses the marker into the board, stalls (buzz) and the taped mount flexes, so it sometimes lifts too late. Next: servo released while down (Uno) and a floating pen mount.
+- 06:49 Servo release on the Uno tested: cross drawn cleanly. This is the demo version.

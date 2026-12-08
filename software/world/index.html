@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#efe6d6">
+<title>Ia Digitală · Satul descoperit</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1l7 7-7 7-7-7z' fill='%23b3261e'/%3E%3C/svg%3E">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<!-- Top bar -->
+<header class="hud top-left">
+  <div class="glass brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <div>
+      <div class="brand-title" id="brandTitle">Ia Digitală</div>
+      <div class="brand-sub" id="brandSub">Satul descoperit</div>
+    </div>
+  </div>
+  <button class="glass pill status" id="status" aria-live="polite" aria-label="Stare conexiune">
+    <span class="dot" aria-hidden="true"></span><span id="statusText">Simulator</span>
+  </button>
+</header>
+
+<nav class="hud top-right" aria-label="Comenzi">
+  <canvas id="minimap" width="320" height="320" class="glass minimap" role="img" aria-label="Harta satului"></canvas>
+  <div class="tool-row">
+    <button class="glass icon-btn" id="btnIa" aria-label="Ia ta — motive adunate" title="Ia ta (I)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l-5 4 2.5 4L7 10v11h10V10l1.5 1L21 7l-5-4c-.6 1.6-2.2 2.6-4 2.6S8.6 4.6 8 3z"/></svg>
+      <span class="badge" id="progress">0/0</span>
+    </button>
+    <button class="glass icon-btn" id="btnCam" aria-label="Schimbă camera" title="Cameră (C)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+    </button>
+    <button class="glass icon-btn" id="btnCenter" aria-label="Recentrează mașina" title="Recentrează">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.6" class="fill"/></svg>
+    </button>
+    <button class="glass icon-btn" id="btnSettings" aria-label="Setări și accesibilitate" title="Setări">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- Discovery card -->
+<section class="glass card" id="card" role="dialog" aria-modal="false" aria-labelledby="cardName" hidden>
+  <div class="card-body">
+    <div class="card-text">
+      <div class="eyebrow" id="cardKind">Loc</div>
+      <h2 id="cardName">—</h2>
+      <p class="short" id="cardShort"></p>
+      <div class="motif-info" id="cardMotifInfo">
+        <div class="motif-name" id="cardMotifName"></div>
+        <p class="motif-meaning" id="cardMotifMeaning"></p>
+      </div>
+    </div>
+    <canvas id="cardMotif" width="240" height="240" class="motif-canvas" role="img" aria-label="Motiv cusut"></canvas>
+  </div>
+  <div class="card-actions">
+    <button class="btn" id="cardListen">Ascultă povestea</button>
+    <button class="btn primary" id="cardSew" hidden>Coase</button>
+    <button class="btn ghost" id="cardClose">Închide</button>
+  </div>
+</section>
+
+<!-- Ia panel -->
+<aside class="glass sheet ia-sheet" id="iaPanel" aria-labelledby="iaTitle" hidden>
+  <div class="sheet-head">
+    <div>
+      <h2 id="iaTitle">Ia ta</h2>
+      <div class="sheet-sub" id="iaSub">Motive adunate: 0 din 0</div>
+    </div>
+    <button class="icon-close" id="iaClose" aria-label="Închide panoul ia">×</button>
+  </div>
+  <canvas id="iaCanvas" width="560" height="760" role="img" aria-label="Mâneca iei, cu motivele adunate"></canvas>
+  <ul class="motif-list" id="motifList"></ul>
+</aside>
+
+<!-- Settings -->
+<aside class="glass sheet settings-sheet" id="settings" aria-labelledby="setTitle" hidden>
+  <div class="sheet-head">
+    <h2 id="setTitle">Setări</h2>
+    <button class="icon-close" id="setClose" aria-label="Închide setările">×</button>
+  </div>
+  <div class="group">
+    <div class="group-title">Accesibilitate</div>
+    <label class="row"><span><b>Mod nevăzători</b><small>Ecran întunecat, totul este rostit, indicii despre direcție</small></span><input type="checkbox" role="switch" id="optBlind"></label>
+    <label class="row"><span><b>Mod bunici</b><small>Text mare, voce mai rară, cameră liniștită</small></span><input type="checkbox" role="switch" id="optBunici"></label>
+    <label class="row"><span><b>Mișcare redusă</b><small>Fără animații bruște ale camerei</small></span><input type="checkbox" role="switch" id="optReduce"></label>
+    <label class="row"><span><b>Comenzi vocale</b><small id="voiceHint">„unde sunt”, „ce e aici”, „repetă”</small></span><input type="checkbox" role="switch" id="optVoice"></label>
+    <label class="row"><span><b>Mașina fizică</b><small>Oprit = motoarele stau, explorezi doar pe web cu controllerul</small></span><input type="checkbox" role="switch" id="optPhysical" checked></label>
+    <label class="row"><span><b>Manete pe ecran</b><small>Pedale și volan tactile</small></span><input type="checkbox" role="switch" id="optPad"></label>
+  </div>
+  <div class="group">
+    <div class="group-title">Sunet și voce</div>
+    <label class="row"><span><b>Narațiune</b><small>Citește poveștile locurilor</small></span><input type="checkbox" role="switch" id="optNarr" checked></label>
+    <label class="row slider"><span><b>Volum sunete 3D</b></span><input type="range" id="optVol" min="0" max="1" step="0.05" value="0.8" aria-label="Volum sunete 3D"></label>
+  </div>
+  <div class="group">
+    <div class="group-title">Mașina</div>
+    <label class="row slider"><span><b>Scară</b><small id="scaleVal">0.040 unități / mm</small></span><input type="range" id="optScale" min="0.01" max="0.1" step="0.002" value="0.04" aria-label="Scară lume"></label>
+    <label class="row"><span><b>Adresă WebSocket</b><small id="wsHint">implicit: gazda paginii</small></span><input type="text" id="optWs" placeholder="192.168.4.1" inputmode="url" autocomplete="off" spellcheck="false"></label>
+    <div class="row buttons">
+      <button class="btn small" id="btnReconnect">Reconectează</button>
+      <button class="btn small ghost" id="btnClear">Șterge urmele</button>
+      <button class="btn small ghost" id="btnReset">Joc nou</button>
+    </div>
+  </div>
+  <div class="group" id="penGroup">
+    <div class="group-title">Pix</div>
+    <label class="row slider"><span><b>Unghi pix jos</b><small id="penAngleVal">0°</small></span><input type="range" id="optPenDown" min="0" max="60" step="1" value="0" aria-label="Unghi pix jos, în grade"></label>
+    <div class="row buttons">
+      <button class="btn small ghost" id="btnPenMinus" aria-label="Minus un grad: pixul coboară, apasă mai tare">−1°</button>
+      <button class="btn small ghost" id="btnPenPlus" aria-label="Plus un grad: pixul urcă, apasă mai ușor">+1°</button>
+      <button class="btn small ghost" id="btnPenUp">Ridică</button>
+      <button class="btn small primary" id="btnPenSave">Salvează</button>
+    </div>
+    <p class="pen-note" id="penNote" role="status" aria-live="polite">Mai puține grade = pixul apasă mai tare. Trage de bară sau folosește ±1°: pixul se mișcă pe loc. „Salvează” îl ține minte mașina.</p>
+  </div>
+  <p class="keys"><b>Tastatură:</b> W/S sau ↑/↓ accelerație și frână · A/D viraj · Spațiu frână de mână · E pix (desenează) · H claxon · C cameră · I ia · N unde e următorul loc · Q ce e aici · R repetă · V sunet · M meniu (săgeți, Enter, Esc) · ? comenzi · Esc închide</p>
+</aside>
+
+<!-- Virtual pad -->
+<div class="vpad" id="vpad" hidden>
+  <div class="vp-steer glass" id="vpSteer" role="slider" aria-label="Volan" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0" tabindex="-1">
+    <div class="vp-knob" id="vpKnob"></div>
+    <span class="vp-label l"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></span><span class="vp-label r"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></span>
+  </div>
+  <div class="vp-mid">
+    <button class="glass vp-btn vp-pen" id="vpPen" aria-pressed="false" aria-label="Desenează — pixul jos lasă o linie roșie"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5l4 4L9 19l-5 1 1-5z"/><path d="M13.5 6.5l4 4"/></svg><span class="vp-txt">Desenează</span></button>
+    <button class="glass vp-btn" id="vpHand" aria-label="Frână de mână"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.5"/><path d="M5 6.5a9 9 0 0 0 0 11M19 6.5a9 9 0 0 1 0 11"/><path d="M12 9.5v3"/><circle cx="12" cy="14.6" r=".4" class="fill"/></svg></button>
+    <button class="glass vp-btn" id="vpHorn" aria-label="Claxon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l6 4V6l-6 4z"/><path d="M16.5 9.5a3.5 3.5 0 0 1 0 5M19 7.5a7 7 0 0 1 0 9"/></svg></button>
+  </div>
+  <div class="vp-pedals">
+    <button class="glass vp-pedal brake" id="vpBrake" aria-label="Frână și mers înapoi"><span>Frână</span></button>
+    <button class="glass vp-pedal gas" id="vpGas" aria-label="Accelerație"><span>Gaz</span></button>
+  </div>
+</div>
+
+<!-- Toast / hints -->
+<div class="toast glass" id="toast" role="status" hidden></div>
+<div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+<!-- Start screen -->
+<section class="start" id="start" aria-labelledby="startTitle">
+  <div class="start-panel glass">
+    <div class="start-mark" aria-hidden="true">
+      <canvas id="startMotif" width="168" height="168"></canvas>
+    </div>
+    <h1 id="startTitle">Ia Digitală</h1>
+    <p class="start-sub" id="startSub">Satul descoperit</p>
+    <p class="start-intro" id="startIntro"></p>
+    <button class="btn primary big" id="btnStart" autofocus>Pornește</button>
+    <div class="start-modes" role="group" aria-label="Moduri de accesibilitate">
+      <button class="chip" id="startBlind" aria-pressed="false">Mod nevăzători</button>
+      <button class="chip" id="startBunici" aria-pressed="false">Mod bunici</button>
+    </div>
+    <p class="start-hint">Sunetul pornește la apăsare · Enter sau ✕ pe controller pentru a începe</p>
+  </div>
+</section>
+
+<!-- Coase: mașina coase motivul pe hârtie -->
+<section class="glass sheet stitch-sheet" id="stitchSheet" role="dialog" aria-modal="false" aria-labelledby="stitchTitle" hidden>
+  <div id="stitchConfirm">
+    <div class="sheet-head">
+      <div>
+        <h2 id="stitchTitle">Coase</h2>
+        <div class="sheet-sub stitch-mode" id="stitchMode">Mașina reală</div>
+      </div>
+      <button class="icon-close" id="stitchCancel" aria-label="Renunță la cusut">×</button>
+    </div>
+    <canvas id="stitchCanvas" class="stitch-canvas" width="320" height="320" role="img" aria-label="Previzualizarea motivului de cusut"></canvas>
+    <fieldset class="group stitch-opts">
+      <legend class="group-title">Stil</legend>
+      <div class="seg" role="radiogroup" aria-label="Stilul desenului">
+        <label><input type="radio" name="stitchStyle" value="dot" checked><span>Puncte</span></label>
+        <label><input type="radio" name="stitchStyle" value="dash"><span>Liniuțe</span></label>
+        <label><input type="radio" name="stitchStyle" value="x"><span>X</span></label>
+        <label><input type="radio" name="stitchStyle" value="cont"><span>Linie continuă</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="group stitch-opts">
+      <legend class="group-title">Mărimea pătrățelului</legend>
+      <div class="seg" role="radiogroup" aria-label="Mărimea pătrățelului">
+        <label><input type="radio" name="stitchCell" value="5"><span>5 mm</span></label>
+        <label><input type="radio" name="stitchCell" value="8" checked><span>8 mm</span></label>
+        <label><input type="radio" name="stitchCell" value="10"><span>10 mm</span></label>
+        <label><input type="radio" name="stitchCell" value="12"><span>12 mm</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="group stitch-opts">
+      <legend class="group-title">Cât coasem</legend>
+      <label class="stitch-choice"><input type="radio" name="stitchSpan" value="full" id="stitchSpanFull" checked><span id="stitchSpanFullTxt">Tot motivul</span></label>
+      <label class="stitch-choice"><input type="radio" name="stitchSpan" value="quick" id="stitchSpanQuick"><span id="stitchSpanQuickTxt">Rapid: doar centrul 7×7</span></label>
+    </fieldset>
+    <p class="stitch-est" id="stitchEst"></p>
+    <p class="stitch-warn" id="stitchWarn"></p>
+    <div class="card-actions">
+      <button class="btn primary" id="stitchGo">Începe cusutul</button>
+      <button class="btn ghost" id="stitchClose">Renunță</button>
+    </div>
+  </div>
+  <div id="stitchRun" hidden>
+    <div class="sheet-head">
+      <div>
+        <h2 id="stitchRunTitle">Se coase</h2>
+        <div class="sheet-sub" id="stitchCount">0 cruciulițe</div>
+      </div>
+    </div>
+    <canvas id="stitchRunCanvas" class="stitch-canvas" width="320" height="320" role="img" aria-label="Progresul cusăturii: cruciulițele cusute sunt roșii"></canvas>
+    <div class="stitch-bar" id="stitchBar" role="progressbar" aria-label="Progres cusut" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+    <p class="stitch-msg" id="stitchMsg"></p>
+    <button class="btn stitch-stop" id="stitchStop">Oprește</button>
+    <button class="btn ghost stitch-stop" id="stitchDone" hidden>Închide</button>
+  </div>
+</section>
+
+<div class="celebrate" id="celebrate" aria-hidden="true"></div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

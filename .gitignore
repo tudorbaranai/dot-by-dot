@@ -31,3 +31,7 @@ node_modules/
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# ESP32 bridge: Wi-Fi credentials and the generated world bundle
+wifi_secrets.h
+firmware/esp_bridge/world_files.h

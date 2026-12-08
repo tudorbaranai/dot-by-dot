@@ -18,3 +18,16 @@ Format: `HH:MM` what happened. Day 1 is Mon 7 Dec 2026, day 2 is Tue 8 Dec 2026.
 - 15:28 Car assembled and driving from the PS2 gamepad with movement code already on the Uno (not in the repo yet). Video and 5 photos in docs/media and docs/img.
 - 15:45 Idea chosen: the car draws Bukovina folk motifs (tree of life first) on paper with a marker. Motifs, marker mount and the AI part still open.
 - 15:50 Branch project-idea: README rewritten around the drawing car; day-1 research moved to docs/research/.
+
+- 16:30 Mapped the shield: PCA9685 @0x60, motor channels 8–15, servo on channel 1, encoders on D2–D9. First firmware with encoder moves and an X-stitch command.
+- 18:30 ESP32-C6 bridge: web page, job queue and TCP bridge to the Uno over UART1.
+- 22:40 Automatic cross-stitch was too inaccurate (mecanum slip, no IMU). Pivot: drive with the PS2 pad, mirror the car in a 3D village in the browser, keep drawing as a feature.
+- 23:20 PS2 receiver found on D10–D13 (pressure mode works). Drive mode: R2/L2 by pressure, steering, strafe, handbrake drift, launch, pen on X.
+- 23:40 ESP32 on the hotspot; WebSocket telemetry reaches the browser. Three.js village with 10 places, Romanian narration, positional audio, blind and „bunici” modes.
+
+## Day 2, Tue 8 Dec
+
+- 00:20 Detailed buildings and a discovery cinematic; controller menu mode (drive off = pad navigates the web app); „Coase” sends a motif to the car.
+- 00:50 Marker remounted vertically; pen-down calibrated. Lines appeared because the car left before the servo lifted: the Uno now waits for the servo before any move.
+- 01:20 Dots are the fastest and most precise style; sideways moves scaled ×1.7, drawings planned in columns from the bottom-left corner of the page. Web-only mode keeps the motors still.
+- 01:40 App: choose dots, dashes, X or continuous line per motif. Code moved into this repo (branch drawing-car-village).

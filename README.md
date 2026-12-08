@@ -16,11 +16,22 @@ accessible AI applied to Romania's cultural heritage.
 | Stage | Status |
 |---|---|
 | 1. The organizers' car runs | **Done.** Assembled and driving from the PS2 gamepad |
-| 2. Car draws a motif | Planned: marker mount, then motif paths |
-| 3. Extras | Not started |
+| 2. Car draws a motif | **Working.** SG90 lifts the marker; motifs drawn as dots, dashes, X or continuous lines |
+| 3. Extras | **Working.** 3D Bucovina village in the browser mirrors the real car; places to discover, narration, accessibility modes |
 
-Still open: which motifs we draw first, how the marker is held and lifted,
-and where the AI comes in. Each answer goes into this README and `LOG.md` when it's decided.
+How the pieces fit:
+
+```
+PS2 pad -> Uno (car physics, drift, pen, encoder odometry) -> UART -> ESP32-C6 -> Wi-Fi
+        -> browser (laptop / phone): Three.js village served by the ESP32 at http://iadigitala.local
+```
+
+- **Drive**: START or SELECT switches between driving and menu. R2 gas, L2 brake/reverse, left stick steers,
+  right stick strafes, square drifts, X held lowers the pen. In menu mode the pad navigates the web app.
+- **Draw ("Coase")**: every discovered place gives a motif. Put the car with the pen in the bottom-left corner of
+  the page, pick a style (dots are the fastest and most precise) and a size; the car draws it, the village car draws it too.
+- **Web only**: Settings → „Mașina fizică” off keeps the motors still and drives only the car in the village.
+- Contract between Uno, ESP32 and browser: [docs/plan.md](docs/plan.md). Pins, calibration, flashing: [docs/mapping.md](docs/mapping.md).
 
 ## The idea
 
@@ -64,13 +75,17 @@ and a PS2 wireless gamepad. Full inventory and notes in [docs/hardware.md](docs/
 | [docs/hardware.md](docs/hardware.md) | The car: parts, Uno pin map, motor table, vendor notes |
 | [docs/research/](docs/research/heritage-car-ideas.md) | Day-1 research: ten other heritage car ideas, with sources |
 | [LOG.md](LOG.md) | Timestamped build log for the whole 25 hours |
-| `firmware/` | Arduino Uno sketches, one folder per sketch |
+| `firmware/` | Arduino Uno sketches, one folder per sketch; `ia_robot` is the car, `ps2_probe` finds the pad pins, `esp_bridge` is the ESP32-C6 Wi-Fi bridge |
+| `software/world/` | The browser app (Three.js village, no build step; vendored three.js) |
+| `software/tools/` | Stitch planner, serial/TCP sender, ESP32 build + embed scripts |
+| [docs/plan.md](docs/plan.md), [docs/mapping.md](docs/mapping.md) | Architecture contract; pins, calibration and flashing steps |
 
 ## Known limitations
 
-- The movement code now on the car isn't in this repo yet.
-- The car has no servo, so the marker can't lift between strokes yet.
-- Mecanum wheels slip, so long sideways lines drift. Small motifs drawn slowly come out best.
+- Mecanum wheels slip on a whiteboard, so short sideways moves cover ~60 % of the distance; the planner multiplies them by 1.7. Forward/back is precise, so drawings are planned in columns.
+- The marker sits off-centre and slightly slanted; pen-down is calibrated to 3° on our mount (Settings → Pix to recalibrate).
+- The ESP32-C6 only does 2.4 GHz: an iPhone hotspot needs "Maximize Compatibility", and the hotspot screen open while the ESP joins.
+- Uploading to the Uno fails while the ESP32's TX wire is on the Uno's RX pin; unplug it for uploads.
 
 ## Contributing
 

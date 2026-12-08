@@ -5,7 +5,7 @@
 // Fără ESP (simulator) jobul e „cusut” de mașina virtuală din sat, cu aceleași mișcări.
 
 // ---------------------------------------------------------------- planner (= tools/stitch.py)
-export const PEN_HOP = 30;    // cât se ridică pixul între linii (grade)
+export const PEN_HOP = 45;    // cât se ridică pixul între puncte (grade); 30 nu ridica destul pe tablă
 export const PEN_DOWN = 0;   // unghiul servo implicit pentru pix jos (= tools/stitch.py, = `$S 90 21` pe mașină)
 // unghiul salvat din Setări → Pix („Unghi pix jos”); fără setare (sau în node) rămâne PEN_DOWN
 export function penDownSetting() {
@@ -26,9 +26,10 @@ const M_OVER = 0.28;          // frânare 60 ms + așezare + „dbg” pe serial
 const CMD_OVER = 0.03;        // A / Q: doar ok-ul
 const PEN_P = 0.33;           // "P 0" are delay(300)
 
-export const XG = 1.7;        // pașii laterali scurți alunecă pe tablă: mașina face ~60% din distanță -> compensăm
+export const XG = 0.95;       // lateral pe tabla albă (8 Dec): 6×15 mm a ieșit 160 mm cu XG 1.7 -> 1.7×90/160
+export const YG = 0.82;       // înainte/înapoi: 6×15 mm a ieșit 110 mm -> 90/110 (roțile sunt mai mari decât cei 50 mm din firmware)
 export const MARGIN = 20;     // mm: mașina e pusă în colțul stânga-jos al foii; desenul începe la 2 cm în dreapta/înainte
-const corr = (dx, dy) => [dx * XG, dy - DRIFT * dx];
+const corr = (dx, dy) => [dx * XG, (dy - DRIFT * dx) * YG];
 
 // Ca f"{v:.2f}" din Python (rotunjire la par pe valoarea binară exactă; toFixed rotunjește în sus la egalitate).
 export function fmt2(v) {
@@ -48,7 +49,7 @@ class Plan {
   constructor(x0 = 0, y0 = 0, penDown = PEN_DOWN) { this.cmds = []; this.steps = []; this.x = x0; this.y = y0; this.pen = null; this.penDown = penDown; }
   pen_set(down) {
     if (this.pen !== down) {
-      const a = down ? this.penDown : this.penDown + PEN_HOP, ms = down ? 150 : 300;
+      const a = down ? this.penDown : this.penDown + PEN_HOP, ms = down ? 150 : 450;   // 450: servo-ul apucă să ridice markerul înainte să plece mașina
       this.cmds.push(`A ${a}`); this.steps.push({ t: 'A', down, cmd: `A ${a}` });
       this.cmds.push(`W ${ms}`); this.steps.push({ t: 'W', ms, cmd: `W ${ms}` });
       this.pen = down;

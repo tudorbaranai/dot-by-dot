@@ -35,3 +35,4 @@ Format: `HH:MM` what happened. Day 1 is Mon 7 Dec 2026, day 2 is Tue 8 Dec 2026.
 - 04:10 ESP32 reflashed over USB with our hotspot; game reachable by IP. UI pass: woven-label status tags, visible scene in blind mode, bigger hints, no continuous-line drawing. docs/demo-setup.md written for the presentation.
 - 04:46 Narration switched to Ioana (Enhanced). Story button now toggles Pauză / Continuă; Închide stops the story.
 - 05:02 Photos of the pen mount (SG90 + whiteboard marker) and the first marks on the board: dot, plus, X.
+- 05:25 First board test (cross, 7×7 dots): 160 mm wide and 110 mm tall instead of 90×90; pen dragged lines between dots. Set XG 1.7→0.95, new YG 0.82, pen lift 30°→45° with 450 ms wait.

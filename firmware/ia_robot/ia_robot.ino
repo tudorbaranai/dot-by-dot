@@ -166,9 +166,19 @@ const float CPMM = 1440.0 / (PI * WHEEL_D);    // impulsuri / mm
 
 // ------------------------- Servo / pix -------------------------
 unsigned long lastServoMs = 0;     // mișcările așteaptă servo-ul (pixul se ridică înainte să plece mașina)
+// Servo-ul nu împinge markerul în tablă: după o mișcare în jos îi tăiem semnalul (SERVO_RELAX_MS),
+// ca să nu se blocheze bâzâind; la următoarea comandă (ridicare) primește din nou semnal.
+const unsigned long SERVO_RELAX_MS = 200;
+int lastAngle = 180;
+bool servoRelaxPending = false;
+unsigned long servoRelaxAt = 0;
+void servoTick() {
+  if (servoRelaxPending && millis() - servoRelaxAt >= SERVO_RELAX_MS) { pcaDuty(SERVO_CH, 0); servoRelaxPending = false; }
+}
 void servoAngle(int a) {
   lastServoMs = millis();
   a = constrain(a, 0, 180);
+  servoRelaxPending = a < lastAngle; servoRelaxAt = lastServoMs; lastAngle = a;
   long us = map(a, 0, 180, 500, 2500);
   pcaDuty(SERVO_CH, us * 4096L / 20000L);
 }
@@ -197,6 +207,7 @@ void odomSync() { for (uint8_t m = 0; m < 4; m++) encLast[m] = pos(m); odoUs = m
 void odomReset() { ox = oy = oth = 0; }
 
 void odomTick() {
+  servoTick();
   unsigned long now = micros();
   float dt = (now - odoUs) * 1e-6; odoUs = now;
   float a[4];
@@ -709,6 +720,7 @@ void setup() {
 unsigned long tickUs, padMs;
 
 void loop() {
+  servoTick();
   if (Wire.getWireTimeoutFlag()) { Wire.clearWireTimeoutFlag(); pcaInit(); for (uint8_t m = 0; m < 4; m++) lastDuty[m] = 9999; }
   if (rawUntil && millis() > rawUntil) { coastAll(); rawUntil = 0; }
   while (Serial.available()) {

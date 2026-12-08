@@ -163,7 +163,7 @@ $('btnCenter').addEventListener('click', recenter);
 // Povestea din card: Ascultă -> Pauză -> Continuă; Închide oprește povestea.
 let story = null;   // utterance-ul poveștii care se aude sau e pe pauză
 function listenLabel(t) { $('cardListen').textContent = t; }
-function stopStory() { if (story) { story = null; if (speechSynthesis.paused) speechSynthesis.resume(); speaker.stop(); } listenLabel('Ascultă povestea'); }
+function stopStory() { if (story) { story = null; speaker.stop(); } listenLabel('Ascultă povestea'); }
 $('cardClose').addEventListener('click', () => { stopStory(); hideCard(); canvas.focus(); });
 $('cardListen').addEventListener('click', () => {
   if (story && speechSynthesis.paused) { speechSynthesis.resume(); listenLabel('Pauză'); return; }

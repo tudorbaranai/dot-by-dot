@@ -15,6 +15,10 @@ A mecanum robot car that draws Bucovina folk motifs as dots on a whiteboard, dri
   </tr>
 </table>
 
+[![License](https://img.shields.io/github/license/tudorbaranai/dot-by-dot)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/tudorbaranai/dot-by-dot)](https://github.com/tudorbaranai/dot-by-dot/releases)
+[![Links](https://github.com/tudorbaranai/dot-by-dot/actions/workflows/links.yml/badge.svg)](https://github.com/tudorbaranai/dot-by-dot/actions/workflows/links.yml)
+
 ## The game
 
 You drive the real car through a Bucovina village with a PS2 gamepad. Each place, from Voroneț to the shepherds' fold,
@@ -26,9 +30,6 @@ A blind mode (audio only, bigger hints) and a grandparents mode (slower narratio
 | ![The 3D village with the car](docs/img/game-village.jpg) | ![A place card: the sun motif and its meaning](docs/img/game-place-card.jpg) |
 | ![Choosing how to draw a motif](docs/img/game-stitch-menu.jpg) | ![The village car close up](docs/img/game-car-closeup.jpg) |
 
-[![License](https://img.shields.io/github/license/tudorbaranai/dot-by-dot)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/tudorbaranai/dot-by-dot)](https://github.com/tudorbaranai/dot-by-dot/releases)
-[![Links](https://github.com/tudorbaranai/dot-by-dot/actions/workflows/links.yml/badge.svg)](https://github.com/tudorbaranai/dot-by-dot/actions/workflows/links.yml)
 
 ## Build progress
 

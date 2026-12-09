@@ -1,0 +1,26 @@
+name: Links
+
+on:
+  push:
+    branches: [main]
+    paths: ["README.md", "docs/*.md", ".lycheeignore", ".github/workflows/links.yml"]
+  schedule:
+    - cron: "0 6 * * 1"   # every Monday, 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the links in the README and docs
+        uses: lycheeverse/lychee-action@v2
+        with:
+          # docs/research/ is an archive of day-one sources; many of those sites block bots, so it is not checked
+          args: --no-progress --max-retries 3 --accept 200,206,429 README.md "docs/*.md"
+          fail: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -26,6 +26,11 @@ A blind mode (audio only, bigger hints) and a grandparents mode (slower narratio
 | ![The 3D village with the car](docs/img/game-village.jpg) | ![A place card: the sun motif and its meaning](docs/img/game-place-card.jpg) |
 | ![Choosing how to draw a motif](docs/img/game-stitch-menu.jpg) | ![The village car close up](docs/img/game-car-closeup.jpg) |
 
+[![25H@USV 2026: 3rd place](https://img.shields.io/badge/25H%40USV%202026-3rd%20place-cd7f32)](http://www.eed.usv.ro/25h/)
+[![License](https://img.shields.io/github/license/tudorbaranai/dot-by-dot)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/tudorbaranai/dot-by-dot)](https://github.com/tudorbaranai/dot-by-dot/releases)
+[![Links](https://github.com/tudorbaranai/dot-by-dot/actions/workflows/links.yml/badge.svg)](https://github.com/tudorbaranai/dot-by-dot/actions/workflows/links.yml)
+
 ## Build progress
 
 | | | |

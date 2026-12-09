@@ -42,44 +42,51 @@ A blind mode (audio only, bigger hints) and a grandparents mode (slower narratio
 | 2. Car draws a motif | **Done.** SG90 lifts the marker; motifs drawn as dots (cleanest), dashes or X on a 45 × 60 cm whiteboard |
 | 3. Extras | **Done.** 3D Bucovina village in the browser mirrors the real car; places to discover, narration, accessibility modes |
 
-This is the code that ran on the car at the final.
+<details>
+<summary><b>How the pieces fit</b></summary>
+<br>
 
-How the pieces fit:
-
-```
-PS2 pad -> Uno (car physics, drift, pen, encoder odometry) -> UART -> ESP32-C6 -> Wi-Fi
-        -> browser (laptop / phone): Three.js village served by the ESP32 at http://iadigitala.local
-```
+<img src="docs/img/how-it-fits.svg" width="100%" alt="PS2 gamepad to Arduino Uno, UART to ESP32-C6, WebSocket to the browser; the Uno drives four GM37-520 motors and the SG90 pen servo from a 3S LiPo">
 
 - **Drive**: START or SELECT switches between driving and menu. R2 gas, L2 brake/reverse, left stick steers,
   right stick strafes, square drifts, X held lowers the pen. In menu mode the pad navigates the web app.
 - **Draw ("Coase")**: every discovered place gives a motif. Put the car centred on the board with the pen 9 cm below
   the top edge; it draws the top row first and backs down row by row, 15 mm apart, so the wheels never cross fresh ink.
 - **Web only**: Settings → „Mașina fizică” off keeps the motors still and drives only the car in the village.
-- Contract between Uno, ESP32 and browser: [docs/plan.md](docs/plan.md). Pins, calibration, flashing: [docs/mapping.md](docs/mapping.md).
+- **Contract** between Uno, ESP32 and browser: [docs/plan.md](docs/plan.md). Pins, calibration, flashing: [docs/mapping.md](docs/mapping.md).
 
-## The idea
-
-Romanian folk motifs, like the tree of life (pomul vieții) on Bucovina carpets, painted eggs
-and embroidered blouses, are built from straight lines, zigzags, diamonds and stepped shapes.
-A mecanum car can drive those lines directly: forward, sideways and diagonally, without turning.
-
-We attach a pencil or marker to the car, put it on a large sheet of paper,
-and let it draw the motif line by line.
-
-Cold start to demo, step by step: [docs/demo-setup.md](docs/demo-setup.md).
+</details>
 
 ## Getting started
 
-Firmware: open a sketch folder under `firmware/` in Arduino IDE, choose **Arduino Uno**
-and the right port, then upload. Or compile from the terminal:
+Cold start to demo, step by step: [docs/demo-setup.md](docs/demo-setup.md). To compile a sketch for the Uno:
 
 ```bash
 ~/.local/bin/arduino-cli compile -b arduino:avr:uno firmware/<sketch>
 ```
 
 The motors run only from the LiPo on the shield's battery terminal, never from USB.
-Pin map, motor channels and the mecanum move table: [docs/hardware.md](docs/hardware.md).
+
+<details>
+<summary><b>Or hand it to your AI agent</b></summary>
+<br>
+
+Copy this into Claude Code, Codex or any coding agent opened in a clone of this repo:
+
+```text
+Read this repository and explain it to me before we touch anything.
+It is a mecanum robot car (Arduino Uno + QGPMaker V5.5a shield, ESP32-C6 Wi-Fi bridge,
+PS2 gamepad, SG90 servo holding a marker) that draws Bucovina folk motifs as dots on a
+whiteboard, driven from a 3D village in the browser.
+
+1. In plain words, how do the parts talk to each other? (README, docs/plan.md)
+2. List the hardware I need to rebuild it and what each part does. (docs/hardware.md)
+3. Ask me which parts, board and computer I have, then walk me step by step through
+   flashing the Uno and the ESP32 and opening the game. (docs/demo-setup.md, docs/mapping.md)
+Wait for my OK before any command that uploads firmware or powers the motors.
+```
+
+</details>
 
 ## The hardware
 

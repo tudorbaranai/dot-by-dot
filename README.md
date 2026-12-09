@@ -4,14 +4,16 @@ A mecanum robot car that draws Bucovina folk motifs as dots on a whiteboard, dri
 
 **3rd place at 25H@USV 2026**, USV Suceava, 7–8 December 2026. This year's theme was interactive, accessible AI applied to Romania's cultural heritage.
 
-https://github.com/user-attachments/assets/d4caede5-f86b-4a57-8a0b-76c52afd7f1d
-
-<sub>The car drawing a motif dot by dot on the whiteboard.</sub>
-
-| | |
-|---|---|
-| ![The 3D village with the car](docs/img/game-village.jpg) | ![A place card: the sun motif and its meaning](docs/img/game-place-card.jpg) |
-| ![Choosing how to draw a motif](docs/img/game-stitch-menu.jpg) | ![The village car close up](docs/img/game-car-closeup.jpg) |
+<table>
+  <tr>
+    <td width="50%"><video src="https://github.com/user-attachments/assets/67e630a0-2dac-4739-9f0c-14deba38773d" controls muted></video></td>
+    <td width="50%"><video src="https://github.com/user-attachments/assets/d4caede5-f86b-4a57-8a0b-76c52afd7f1d" controls muted></video></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Test drive and drift on day one, steered with the PS2 gamepad.</sub></td>
+    <td align="center"><sub>The car drawing a motif dot by dot on the whiteboard.</sub></td>
+  </tr>
+</table>
 
 ## The game
 
@@ -19,9 +21,10 @@ You drive the real car through a Bucovina village with a PS2 gamepad. Each place
 unlocks a motif and what it means, read aloud in Romanian. Then the car draws that motif on the board.
 A blind mode (audio only, bigger hints) and a grandparents mode (slower narration, larger text) make it usable for more people.
 
-https://github.com/user-attachments/assets/67e630a0-2dac-4739-9f0c-14deba38773d
-
-<sub>Test drive and drift on day one, steered with the PS2 gamepad.</sub>
+| | |
+|---|---|
+| ![The 3D village with the car](docs/img/game-village.jpg) | ![A place card: the sun motif and its meaning](docs/img/game-place-card.jpg) |
+| ![Choosing how to draw a motif](docs/img/game-stitch-menu.jpg) | ![The village car close up](docs/img/game-car-closeup.jpg) |
 
 ## Build progress
 

@@ -38,3 +38,8 @@ Format: `HH:MM` what happened. Day 1 is Mon 7 Dec 2026, day 2 is Tue 8 Dec 2026.
 - 05:25 First board test (cross, 7×7 dots): 160 mm wide and 110 mm tall instead of 90×90; pen dragged lines between dots. Set XG 1.7→0.95, new YG 0.82, pen lift 30°→45° with 450 ms wait.
 - 05:51 Test 2 with the new factors and the pen just touching: the cross came out well, 2 dragged lines in the whole motif. Cause: the servo presses the marker into the board, stalls (buzz) and the taped mount flexes, so it sometimes lifts too late. Next: servo released while down (Uno) and a floating pen mount.
 - 06:49 Servo release on the Uno tested: cross drawn cleanly. This is the demo version.
+01:38 Publish polish (uncommitted, branch publish-polish): README media first, 3rd place, credits for Gabriel, MIT license, drawing video + photo, GitHub topics/description
+02:01 README: drift and drawing videos side by side at the top, then the game text and its 4 screenshots
+02:15 README: square 480x480 cuts of both videos so the side-by-side players match in height; the drawing crop follows the dots
+02:28 README trimmed: How the pieces fit is a collapsible with an SVG diagram, agent prompt under Getting started, The idea section cut
+02:38 Project renamed Dot by Dot in README, docs, game titles and comments; Wi-Fi name IaDigitala and iadigitala.local kept. Diagram redrawn plain, no red

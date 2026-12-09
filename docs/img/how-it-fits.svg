@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 250" width="860" height="250" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <style>
+    .box  { fill: none; stroke: #57606a; stroke-width: 1.25; }
+    .line { fill: none; stroke: #57606a; stroke-width: 1.25; }
+    .head { fill: #57606a; }
+    .name { fill: #1f2328; font-size: 15px; font-weight: 600; }
+    .note { fill: #656d76; font-size: 12px; }
+    .wire { fill: #656d76; font-size: 11px; letter-spacing: 0.02em; }
+    @media (prefers-color-scheme: dark) {
+      .box, .line { stroke: #8b949e; }
+      .head { fill: #8b949e; }
+      .name { fill: #e6edf3; }
+      .note, .wire { fill: #8b949e; }
+    }
+  </style>
+  <defs>
+    <marker id="h" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path class="head" d="M0,0 L8,4 L0,8 z"/>
+    </marker>
+  </defs>
+
+  <g text-anchor="middle">
+    <rect class="box" x="10"  y="30" width="140" height="62" rx="3"/>
+    <text class="name" x="80"  y="57">PS2 gamepad</text>
+    <text class="note" x="80"  y="77">wireless</text>
+
+    <rect class="box" x="230" y="30" width="180" height="62" rx="3"/>
+    <text class="name" x="320" y="57">Arduino Uno</text>
+    <text class="note" x="320" y="77">physics, pen, odometry</text>
+
+    <rect class="box" x="480" y="30" width="160" height="62" rx="3"/>
+    <text class="name" x="560" y="57">ESP32-C6</text>
+    <text class="note" x="560" y="77">Wi-Fi, serves the game</text>
+
+    <rect class="box" x="720" y="30" width="130" height="62" rx="3"/>
+    <text class="name" x="785" y="57">Browser</text>
+    <text class="note" x="785" y="77">3D village, voice</text>
+
+    <rect class="box" x="170" y="176" width="170" height="62" rx="3"/>
+    <text class="name" x="255" y="203">4 × GM37-520</text>
+    <text class="note" x="255" y="223">mecanum, encoders</text>
+
+    <rect class="box" x="370" y="176" width="150" height="62" rx="3"/>
+    <text class="name" x="445" y="203">SG90 servo</text>
+    <text class="note" x="445" y="223">lifts the marker</text>
+
+    <text class="wire" x="190" y="54">radio</text>
+    <text class="wire" x="445" y="54">UART</text>
+    <text class="wire" x="680" y="54">WebSocket</text>
+  </g>
+
+  <line class="line" x1="150" y1="61" x2="226" y2="61" marker-end="url(#h)"/>
+  <line class="line" x1="414" y1="61" x2="476" y2="61" marker-start="url(#h)" marker-end="url(#h)"/>
+  <line class="line" x1="644" y1="61" x2="716" y2="61" marker-start="url(#h)" marker-end="url(#h)"/>
+  <line class="line" x1="290" y1="92" x2="262" y2="172" marker-end="url(#h)"/>
+  <line class="line" x1="350" y1="92" x2="420" y2="172" marker-end="url(#h)"/>
+</svg>

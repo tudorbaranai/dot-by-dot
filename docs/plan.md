@@ -1,4 +1,4 @@
-# Ia Digitală — „Satul descoperit” (plan v2, 2026-12-07)
+# Dot by Dot — „Satul descoperit” (plan v2, 2026-12-07)
 
 The real mecanum car, driven with the PS2 controller GTA-style, is mirrored live
 in a 3D Bucovina village in the browser (laptop + mobile). Driving near places

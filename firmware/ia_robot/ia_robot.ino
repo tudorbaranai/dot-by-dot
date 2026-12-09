@@ -1,5 +1,5 @@
 // =====================================================================
-//  Ia Digitală — firmware Arduino UNO pentru mașina mecanum "care coase"
+//  Dot by Dot — firmware Arduino UNO pentru mașina mecanum "care coase"
 //  Placa de motoare V5.5a: PCA9685 @0x60 (I2C) -> 4x AT8870, servo pe canal 1
 //  Encodere: FL 8,9 | RL 6,7 | FR 4,5 | RR 2,3  (1440 impulsuri / tura roții)
 //  Receptor PS2: pinii PS2_* de mai jos (de aflat cu ps2_probe)

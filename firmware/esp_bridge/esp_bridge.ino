@@ -1,5 +1,5 @@
 // =====================================================================
-//  Ia Digitală — ESP32-C6: lumea 3D + WebSocket + coada de comenzi + punte TCP
+//  Dot by Dot — ESP32-C6: lumea 3D + WebSocket + coada de comenzi + punte TCP
 //
 //  - Lumea 3D:    http://iadigitala.local/  (world/ gzip din flash, vezi tools/embed_world.py)
 //  - Pagina veche (cusut): /coase

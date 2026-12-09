@@ -1,8 +1,8 @@
-// Ia Digitală — „Satul descoperit”: conținutul satului bucovinean (texte în limba română).
+// Dot by Dot — „Satul descoperit”: conținutul satului bucovinean (texte în limba română).
 // Toate textele de narațiune sunt scrise pentru vocea sintetică: fără abrevieri, fără paranteze.
 
 export const WORLD = {
-  title: 'Ia Digitală',
+  title: 'Dot by Dot',
   subtitle: 'Satul descoperit — o călătorie prin Bucovina',
   intro:
     'Bine ai venit în satul bucovinean! Conduci mașinuța cu manetele de pe controler. ' +

@@ -4,7 +4,7 @@ const char PAGE_HTML[] PROGMEM = R"HTML(<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ia digitală</title>
+<title>Dot by Dot</title>
 <style>
   :root {
     --bg: #f7f3ec; --card: #fffdf9; --ink: #1d1a17; --muted: #6f665c;

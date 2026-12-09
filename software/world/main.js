@@ -114,9 +114,9 @@ const controls = new Controls({
 });
 
 // ---------------- UI wiring ----------------
-$('brandTitle').textContent = WORLD.title || 'Ia Digitală';
+$('brandTitle').textContent = WORLD.title || 'Dot by Dot';
 $('brandSub').textContent = WORLD.subtitle || '';
-$('startTitle').textContent = WORLD.title || 'Ia Digitală';
+$('startTitle').textContent = WORLD.title || 'Dot by Dot';
 $('startSub').textContent = WORLD.subtitle || '';
 $('startIntro').textContent = WORLD.intro || '';
 document.title = `${WORLD.title} · ${WORLD.subtitle}`;

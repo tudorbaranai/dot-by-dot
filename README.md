@@ -1,4 +1,4 @@
-# 25H: Ia Digitală
+# Dot by Dot
 
 A mecanum robot car that draws Bucovina folk motifs as dots on a whiteboard, driven from a 3D village in the browser.
 

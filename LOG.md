@@ -42,3 +42,4 @@ Format: `HH:MM` what happened. Day 1 is Mon 7 Dec 2026, day 2 is Tue 8 Dec 2026.
 02:01 README: drift and drawing videos side by side at the top, then the game text and its 4 screenshots
 02:15 README: square 480x480 cuts of both videos so the side-by-side players match in height; the drawing crop follows the dots
 02:28 README trimmed: How the pieces fit is a collapsible with an SVG diagram, agent prompt under Getting started, The idea section cut
+02:38 Project renamed Dot by Dot in README, docs, game titles and comments; Wi-Fi name IaDigitala and iadigitala.local kept. Diagram redrawn plain, no red

@@ -21,7 +21,7 @@ void setup() {
   server.on("/", []() {
     server.send(200, "text/html; charset=utf-8",
       "<meta name=viewport content='width=device-width'>"
-      "<h1>Ia digitală 🧵</h1><p>ESP32 funcționează!</p>"
+      "<h1>Dot by Dot</h1><p>ESP32 funcționează!</p>"
       "<a href='/led'><button style='font-size:2em'>Aprinde / stinge LED</button></a>");
   });
   server.on("/led", []() {

@@ -1,85 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 250" width="860" height="250" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <style>
+    .box  { fill: none; stroke: #57606a; stroke-width: 1.25; }
+    .line { fill: none; stroke: #57606a; stroke-width: 1.25; }
+    .head { fill: #57606a; }
+    .name { fill: #1f2328; font-size: 15px; font-weight: 600; }
+    .note { fill: #656d76; font-size: 12px; }
+    .wire { fill: #656d76; font-size: 11px; letter-spacing: 0.02em; }
+    @media (prefers-color-scheme: dark) {
+      .box, .line { stroke: #8b949e; }
+      .head { fill: #8b949e; }
+      .name { fill: #e6edf3; }
+      .note, .wire { fill: #8b949e; }
+    }
+  </style>
   <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    <marker id="h" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path class="head" d="M0,0 L8,4 L0,8 z"/>
     </marker>
-    <pattern id="motif" width="16" height="10" patternUnits="userSpaceOnUse">
-      <path d="M0,9 L8,1 L16,9" fill="none" stroke="#b3261e" stroke-width="1.3" opacity="0.45"/>
-    </pattern>
   </defs>
 
-  <rect x="0" y="0" width="960" height="380" rx="14" fill="#fdfaf6"/>
-  <rect x="14" y="6" width="932" height="10" fill="url(#motif)"/>
+  <g text-anchor="middle">
+    <rect class="box" x="10"  y="30" width="140" height="62" rx="3"/>
+    <text class="name" x="80"  y="57">PS2 gamepad</text>
+    <text class="note" x="80"  y="77">wireless</text>
 
-  <g font-size="13" fill="#222" text-anchor="middle">
-    <rect x="20" y="40" width="150" height="110" rx="10" fill="#fff" stroke="#b3261e" stroke-width="2"/>
-    <text x="95" y="72" font-size="16" font-weight="700">PS2 gamepad</text>
-    <text x="95" y="96">wireless</text>
-    <text x="95" y="116">START: drive / menu</text>
-    <text x="95" y="136">X held: pen down</text>
+    <rect class="box" x="230" y="30" width="180" height="62" rx="3"/>
+    <text class="name" x="320" y="57">Arduino Uno</text>
+    <text class="note" x="320" y="77">physics, pen, odometry</text>
 
-    <rect x="250" y="40" width="180" height="110" rx="10" fill="#fff" stroke="#b3261e" stroke-width="2"/>
-    <text x="340" y="66" font-size="16" font-weight="700">Arduino Uno</text>
-    <text x="340" y="84" fill="#666">+ QGPMaker shield</text>
-    <text x="340" y="106">car physics, drift</text>
-    <text x="340" y="124">pen, drawing jobs</text>
-    <text x="340" y="142">encoder odometry</text>
+    <rect class="box" x="480" y="30" width="160" height="62" rx="3"/>
+    <text class="name" x="560" y="57">ESP32-C6</text>
+    <text class="note" x="560" y="77">Wi-Fi, serves the game</text>
 
-    <rect x="520" y="40" width="160" height="110" rx="10" fill="#fff" stroke="#b3261e" stroke-width="2"/>
-    <text x="600" y="72" font-size="16" font-weight="700">ESP32-C6</text>
-    <text x="600" y="96">Wi-Fi bridge</text>
-    <text x="600" y="116">serves the village</text>
-    <text x="600" y="136">OTA update</text>
+    <rect class="box" x="720" y="30" width="130" height="62" rx="3"/>
+    <text class="name" x="785" y="57">Browser</text>
+    <text class="note" x="785" y="77">3D village, voice</text>
 
-    <rect x="780" y="40" width="160" height="110" rx="10" fill="#fff" stroke="#b3261e" stroke-width="2"/>
-    <text x="860" y="66" font-size="16" font-weight="700">Browser</text>
-    <text x="860" y="84" fill="#666">laptop or phone</text>
-    <text x="860" y="106">3D village</text>
-    <text x="860" y="124">Romanian voice</text>
-    <text x="860" y="142">blind, bunici modes</text>
+    <rect class="box" x="170" y="176" width="170" height="62" rx="3"/>
+    <text class="name" x="255" y="203">4 × GM37-520</text>
+    <text class="note" x="255" y="223">mecanum, encoders</text>
 
-    <rect x="20" y="260" width="190" height="90" rx="10" fill="#fff" stroke="#888" stroke-width="1.5"/>
-    <text x="115" y="292" font-size="15" font-weight="700">3S LiPo 4000 mAh</text>
-    <text x="115" y="314">motors from the shield</text>
-    <text x="115" y="334">one shared ground</text>
+    <rect class="box" x="370" y="176" width="150" height="62" rx="3"/>
+    <text class="name" x="445" y="203">SG90 servo</text>
+    <text class="note" x="445" y="223">lifts the marker</text>
 
-    <rect x="240" y="260" width="170" height="90" rx="10" fill="#fff" stroke="#888" stroke-width="1.5"/>
-    <text x="325" y="292" font-size="15" font-weight="700">4 × GM37-520</text>
-    <text x="325" y="314">mecanum wheels</text>
-    <text x="325" y="334">with encoders</text>
-
-    <rect x="440" y="260" width="170" height="90" rx="10" fill="#fff" stroke="#888" stroke-width="1.5"/>
-    <text x="525" y="292" font-size="15" font-weight="700">SG90 servo</text>
-    <text x="525" y="314">lifts the marker</text>
-    <text x="525" y="334">on a 45 × 60 cm board</text>
-
-    <rect x="650" y="260" width="290" height="90" rx="10" fill="none" stroke="#b3261e" stroke-width="1.2" stroke-dasharray="4 4"/>
-    <text x="795" y="290" font-size="14" font-weight="700" fill="#b3261e">Drawing a motif</text>
-    <text x="795" y="312">the browser plans the dots, the ESP32</text>
-    <text x="795" y="332">sends them line by line, the Uno says ok</text>
+    <text class="wire" x="190" y="54">radio</text>
+    <text class="wire" x="445" y="54">UART</text>
+    <text class="wire" x="680" y="54">WebSocket</text>
   </g>
 
-  <g stroke="#444" stroke-width="2" fill="none">
-    <line x1="170" y1="95" x2="246" y2="95" marker-end="url(#a)"/>
-    <line x1="430" y1="82" x2="516" y2="82" marker-end="url(#a)"/>
-    <line x1="520" y1="112" x2="434" y2="112" marker-end="url(#a)"/>
-    <line x1="680" y1="82" x2="776" y2="82" marker-end="url(#a)"/>
-    <line x1="780" y1="112" x2="684" y2="112" marker-end="url(#a)"/>
-    <line x1="315" y1="150" x2="315" y2="256" marker-end="url(#a)"/>
-    <line x1="395" y1="150" x2="495" y2="256" marker-end="url(#a)"/>
-    <line x1="150" y1="260" x2="262" y2="154" stroke="#999" stroke-dasharray="5 4" marker-end="url(#a)"/>
-  </g>
-
-  <g font-size="11.5" fill="#555">
-    <text x="208" y="86" text-anchor="middle">receiver</text>
-    <text x="475" y="74" text-anchor="middle">@T telemetry</text>
-    <text x="475" y="128" text-anchor="middle">$ commands</text>
-    <text x="475" y="172" text-anchor="middle" fill="#b3261e" font-weight="600">UART 115200</text>
-    <text x="730" y="74" text-anchor="middle">@T, @B</text>
-    <text x="730" y="128" text-anchor="middle">dots, $J</text>
-    <text x="730" y="172" text-anchor="middle" fill="#b3261e" font-weight="600">WebSocket :81</text>
-    <text x="307" y="214" text-anchor="end">PWM</text>
-    <text x="452" y="210">servo</text>
-    <text x="196" y="200" text-anchor="end">power</text>
-  </g>
+  <line class="line" x1="150" y1="61" x2="226" y2="61" marker-end="url(#h)"/>
+  <line class="line" x1="414" y1="61" x2="476" y2="61" marker-start="url(#h)" marker-end="url(#h)"/>
+  <line class="line" x1="644" y1="61" x2="716" y2="61" marker-start="url(#h)" marker-end="url(#h)"/>
+  <line class="line" x1="290" y1="92" x2="262" y2="172" marker-end="url(#h)"/>
+  <line class="line" x1="350" y1="92" x2="420" y2="172" marker-end="url(#h)"/>
 </svg>

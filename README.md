@@ -15,7 +15,7 @@ A mecanum robot car that draws Bucovina folk motifs as dots on a whiteboard, dri
   </tr>
 </table>
 
-[![License](https://img.shields.io/github/license/tudorbaranai/dot-by-dot)](LICENSE)
+[![License](https://img.shields.io/github/license/tudorbaranai/dot-by-dot?cacheSeconds=3600)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/tudorbaranai/dot-by-dot)](https://github.com/tudorbaranai/dot-by-dot/releases)
 [![Links](https://github.com/tudorbaranai/dot-by-dot/actions/workflows/links.yml/badge.svg)](https://github.com/tudorbaranai/dot-by-dot/actions/workflows/links.yml)
 

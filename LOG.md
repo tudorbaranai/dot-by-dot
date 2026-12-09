@@ -44,3 +44,4 @@ Format: `HH:MM` what happened. Day 1 is Mon 7 Dec 2026, day 2 is Tue 8 Dec 2026.
 02:28 README trimmed: How the pieces fit is a collapsible with an SVG diagram, agent prompt under Getting started, The idea section cut
 02:38 Project renamed Dot by Dot in README, docs, game titles and comments; Wi-Fi name IaDigitala and iadigitala.local kept. Diagram redrawn plain, no red
 02:51 Badges: 3rd place, license, release, links; links check workflow over README and docs (research archive skipped)
+03:27 License badge showed a cached 'repo not found' from the private days; new badge URL so GitHub fetches it fresh

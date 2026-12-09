@@ -2,6 +2,11 @@
 
 A mecanum robot car that draws Bucovina folk motifs as dots on a whiteboard, driven from a 3D village in the browser.
 
+[![25H@USV 2026: 3rd place](https://img.shields.io/badge/25H%40USV%202026-3rd%20place-cd7f32)](http://www.eed.usv.ro/25h/)
+[![License](https://img.shields.io/github/license/tudorbaranai/dot-by-dot)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/tudorbaranai/dot-by-dot)](https://github.com/tudorbaranai/dot-by-dot/releases)
+[![Links](https://github.com/tudorbaranai/dot-by-dot/actions/workflows/links.yml/badge.svg)](https://github.com/tudorbaranai/dot-by-dot/actions/workflows/links.yml)
+
 **3rd place at 25H@USV 2026**, USV Suceava, 7–8 December 2026. This year's theme was interactive, accessible AI applied to Romania's cultural heritage.
 
 <table>

@@ -1,0 +1,11 @@
+# Addresses that only exist on the car's own network or your PC
+localhost
+127\.0\.0\.1
+192\.168\.
+iadigitala\.local
+<ESP32
+# Uploaded media (needs sign-in while the repo is private)
+github\.com/user-attachments
+# This repo's own pages and badges (unreachable while the repo is private)
+github\.com/tudorbaranai/dot-by-dot
+img\.shields\.io/github/.*/tudorbaranai/dot-by-dot

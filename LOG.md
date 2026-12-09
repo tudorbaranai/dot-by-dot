@@ -40,3 +40,4 @@ Format: `HH:MM` what happened. Day 1 is Mon 7 Dec 2026, day 2 is Tue 8 Dec 2026.
 - 06:49 Servo release on the Uno tested: cross drawn cleanly. This is the demo version.
 01:38 Publish polish (uncommitted, branch publish-polish): README media first, 3rd place, credits for Gabriel, MIT license, drawing video + photo, GitHub topics/description
 02:01 README: drift and drawing videos side by side at the top, then the game text and its 4 screenshots
+02:15 README: square 480x480 cuts of both videos so the side-by-side players match in height; the drawing crop follows the dots

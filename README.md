@@ -6,8 +6,8 @@ A mecanum robot car that draws Bucovina folk motifs as dots on a whiteboard, dri
 
 <table>
   <tr>
-    <td width="50%"><video src="https://github.com/user-attachments/assets/67e630a0-2dac-4739-9f0c-14deba38773d" controls muted></video></td>
-    <td width="50%"><video src="https://github.com/user-attachments/assets/d4caede5-f86b-4a57-8a0b-76c52afd7f1d" controls muted></video></td>
+    <td width="50%"><video src="https://github.com/user-attachments/assets/63243e2c-dd18-4820-9be9-6936a40b7d05" controls muted></video></td>
+    <td width="50%"><video src="https://github.com/user-attachments/assets/aad24b4c-58bc-488b-970a-5411cda14ece" controls muted></video></td>
   </tr>
   <tr>
     <td align="center"><sub>Test drive and drift on day one, steered with the PS2 gamepad.</sub></td>

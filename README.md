@@ -4,6 +4,8 @@ A mecanum robot car that draws Bucovina folk motifs as dots on a whiteboard, dri
 
 **3rd place at 25H@USV 2026**, USV Suceava, 7–8 December 2026. This year's theme was interactive, accessible AI applied to Romania's cultural heritage.
 
+[View the third-place diploma](#competition-diploma).
+
 <table>
   <tr>
     <td width="50%"><video src="https://github.com/user-attachments/assets/63243e2c-dd18-4820-9be9-6936a40b7d05" controls muted></video></td>
@@ -18,6 +20,10 @@ A mecanum robot car that draws Bucovina folk motifs as dots on a whiteboard, dri
 [![License](https://img.shields.io/github/license/tudorbaranai/dot-by-dot?cacheSeconds=3600)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/tudorbaranai/dot-by-dot)](https://github.com/tudorbaranai/dot-by-dot/releases)
 [![Links](https://github.com/tudorbaranai/dot-by-dot/actions/workflows/links.yml/badge.svg)](https://github.com/tudorbaranai/dot-by-dot/actions/workflows/links.yml)
+
+## Competition diploma
+
+<a href="docs/img/25h-usv-2026-third-prize.jpg"><img src="docs/img/25h-usv-2026-third-prize.jpg" width="520" alt="Third-prize team diploma from 25H@USV 2026"></a>
 
 ## The game
 

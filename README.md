@@ -141,7 +141,9 @@ and a PS2 wireless gamepad. Full inventory and notes in [docs/hardware.md](docs/
 
 <a name="competition-diploma"></a>
 
-<a href="docs/img/25h-usv-2026-third-prize.jpg"><img src="docs/img/25h-usv-2026-third-prize.jpg" width="520" alt="Third-prize team diploma from 25H@USV 2026"></a>
+<p align="center">
+  <a href="docs/img/25h-usv-2026-third-prize.jpg"><img src="docs/img/25h-usv-2026-third-prize.jpg" width="520" alt="Third-prize team diploma from 25H@USV 2026"></a>
+</p>
 
 </details>
 

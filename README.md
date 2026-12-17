@@ -4,7 +4,9 @@ A mecanum robot car that draws Bucovina folk motifs as dots on a whiteboard, dri
 
 **3rd place at 25H@USV 2026**, USV Suceava, 7–8 December 2026. This year's theme was interactive, accessible AI applied to Romania's cultural heritage.
 
-[View the third-place diploma](#competition-diploma).
+<p align="center">
+  <a href="#competition-diploma">View the third-place diploma</a>
+</p>
 
 <table>
   <tr>
@@ -20,10 +22,6 @@ A mecanum robot car that draws Bucovina folk motifs as dots on a whiteboard, dri
 [![License](https://img.shields.io/github/license/tudorbaranai/dot-by-dot?cacheSeconds=3600)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/tudorbaranai/dot-by-dot)](https://github.com/tudorbaranai/dot-by-dot/releases)
 [![Links](https://github.com/tudorbaranai/dot-by-dot/actions/workflows/links.yml/badge.svg)](https://github.com/tudorbaranai/dot-by-dot/actions/workflows/links.yml)
-
-## Competition diploma
-
-<a href="docs/img/25h-usv-2026-third-prize.jpg"><img src="docs/img/25h-usv-2026-third-prize.jpg" width="520" alt="Third-prize team diploma from 25H@USV 2026"></a>
 
 ## The game
 
@@ -137,6 +135,15 @@ and a PS2 wireless gamepad. Full inventory and notes in [docs/hardware.md](docs/
 - **Tudor Baranai** built the car with Gabriel, then took V1 to the final version: updated the Uno firmware (pen lift,
   servo release), calibrated the movement and fitted every motif to the board, rebuilt the ESP32 bridge, polished the
   3D village, and added the Romanian text-to-speech narration for blind players. He also wrote the docs and the repo workflow.
+
+<details>
+<summary>Competition diploma</summary>
+
+<a name="competition-diploma"></a>
+
+<a href="docs/img/25h-usv-2026-third-prize.jpg"><img src="docs/img/25h-usv-2026-third-prize.jpg" width="520" alt="Third-prize team diploma from 25H@USV 2026"></a>
+
+</details>
 
 ## License
 
